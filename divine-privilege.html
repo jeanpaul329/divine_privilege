@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Divine Privilege — Cabinet de Recrutement d'Excellence</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════
+   VARIABLES & RESET
+══════════════════════════════════════════════════════ */
+:root {
+  --noir: #0a0a0f;
+  --noir2: #12121a;
+  --noir3: #1a1a26;
+  --or: #c9a84c;
+  --or2: #e8c96a;
+  --or3: #f5dfa0;
+  --or-dark: #8a6f2e;
+  --blanc: #f8f5ee;
+  --blanc2: #ede9df;
+  --gris: #6b6878;
+  --gris2: #3a3848;
+  --vert: #2e7d52;
+  --rouge: #c0392b;
+  --border-or: rgba(201,168,76,.2);
+  --border-or2: rgba(201,168,76,.5);
+  --shadow-or: 0 8px 40px rgba(201,168,76,.15);
+  --r: 12px;
+  --font-titre: 'Playfair Display', serif;
+  --font-corps: 'DM Sans', sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-corps);background:var(--noir);color:var(--blanc);overflow-x:hidden;line-height:1.6}
+img{max-width:100%}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:var(--font-corps)}
+input,select,textarea{font-family:var(--font-corps)}
+
+/* ═══════════════════════════════════════════════════
+   SCROLLBAR
+══════════════════════════════════════════════════════ */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--noir2)}
+::-webkit-scrollbar-thumb{background:var(--or);border-radius:3px}
+
+/* ═══════════════════════════════════════════════════
+   BACKGROUND TEXTURE & PARTICLES
+══════════════════════════════════════════════════════ */
+.bg-grain{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:.4;
+}
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.particle{
+  position:absolute;width:2px;height:2px;border-radius:50%;
+  background:var(--or);animation:float linear infinite;opacity:0;
+}
+@keyframes float{
+  0%{transform:translateY(100vh) translateX(0);opacity:0}
+  10%{opacity:.6}
+  90%{opacity:.3}
+  100%{transform:translateY(-10vh) translateX(calc(var(--drift)*50px));opacity:0}
+}
+
+/* ═══════════════════════════════════════════════════
+   LAYOUT
+══════════════════════════════════════════════════════ */
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+section{position:relative;z-index:1}
+
+/* ═══════════════════════════════════════════════════
+   NAV
+══════════════════════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:16px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all .4s ease;
+}
+nav.scrolled{
+  background:rgba(10,10,15,.95);
+  border-bottom:1px solid var(--border-or);
+  backdrop-filter:blur(20px);
+  padding:12px 24px;
+}
+.nav-logo{
+  font-family:var(--font-titre);font-size:22px;font-weight:700;
+  color:var(--or);letter-spacing:.5px;
+  display:flex;align-items:center;gap:8px;
+}
+.nav-logo span{color:var(--blanc);font-weight:400;font-size:14px;display:block;margin-top:-4px;letter-spacing:2px;text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:13px;font-weight:500;color:rgba(248,245,238,.7);letter-spacing:.5px;transition:color .2s}
+.nav-links a:hover{color:var(--or)}
+.nav-cta{
+  padding:9px 22px;background:var(--or);color:var(--noir);
+  border:none;border-radius:6px;font-size:13px;font-weight:700;
+  letter-spacing:.5px;transition:all .2s;
+}
+.nav-cta:hover{background:var(--or2);transform:translateY(-1px)}
+.nav-burger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px;cursor:pointer}
+.nav-burger span{width:24px;height:2px;background:var(--or);border-radius:2px;display:block;transition:all .3s}
+.nav-mobile{display:none;position:fixed;inset:0;z-index:999;background:var(--noir2);flex-direction:column;align-items:center;justify-content:center;gap:32px}
+.nav-mobile.open{display:flex}
+.nav-mobile a{font-family:var(--font-titre);font-size:28px;color:var(--blanc);transition:color .2s}
+.nav-mobile a:hover{color:var(--or)}
+.nav-close{position:absolute;top:20px;right:24px;background:none;border:none;color:var(--or);font-size:28px;cursor:pointer}
+
+/* ═══════════════════════════════════════════════════
+   HERO
+══════════════════════════════════════════════════════ */
+#hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(201,168,76,.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(201,168,76,.05) 0%, transparent 50%),
+    linear-gradient(135deg, var(--noir) 0%, var(--noir2) 60%, #0f0f1a 100%);
+  overflow:hidden;
+  padding-top:80px;
+}
+.hero-content{max-width:680px;animation:heroIn 1s ease both}
+@keyframes heroIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;border:1px solid var(--border-or2);border-radius:30px;
+  font-size:12px;font-weight:600;color:var(--or);letter-spacing:1.5px;text-transform:uppercase;
+  margin-bottom:28px;background:rgba(201,168,76,.06);
+  animation:heroIn 1s ease .1s both;
+}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--or);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.hero-title{
+  font-family:var(--font-titre);
+  font-size:clamp(36px,5vw,62px);font-weight:900;line-height:1.08;
+  margin-bottom:22px;
+  animation:heroIn 1s ease .2s both;
+}
+.hero-title .gold{color:var(--or);font-style:italic}
+.hero-sub{
+  font-size:17px;color:rgba(248,245,238,.7);line-height:1.7;
+  margin-bottom:36px;max-width:560px;
+  animation:heroIn 1s ease .3s both;
+}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;animation:heroIn 1s ease .4s both}
+.btn-or{
+  padding:14px 30px;background:var(--or);color:var(--noir);
+  border:none;border-radius:8px;font-size:14px;font-weight:700;
+  letter-spacing:.5px;transition:all .25s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-or:hover{background:var(--or2);transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,168,76,.3)}
+.btn-outline-or{
+  padding:14px 30px;background:transparent;color:var(--or);
+  border:1.5px solid var(--border-or2);border-radius:8px;font-size:14px;font-weight:600;
+  transition:all .25s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-outline-or:hover{background:rgba(201,168,76,.08);border-color:var(--or);transform:translateY(-2px)}
+.hero-stats{
+  display:flex;gap:40px;margin-top:52px;
+  padding-top:40px;border-top:1px solid var(--border-or);
+  animation:heroIn 1s ease .5s both;
+}
+.hero-stat-val{font-family:var(--font-titre);font-size:36px;font-weight:700;color:var(--or);display:block}
+.hero-stat-lbl{font-size:12px;color:var(--gris);letter-spacing:1px;text-transform:uppercase}
+.hero-visual{
+  position:absolute;right:-80px;top:50%;transform:translateY(-50%);
+  width:520px;height:520px;
+  background:radial-gradient(circle at center,rgba(201,168,76,.12) 0%,transparent 70%);
+  border-radius:50%;
+  border:1px solid var(--border-or);
+  display:flex;align-items:center;justify-content:center;
+  animation:rotate 20s linear infinite;
+}
+@keyframes rotate{from{transform:translateY(-50%) rotate(0)}to{transform:translateY(-50%) rotate(360deg)}}
+.hero-visual::after{
+  content:'';position:absolute;width:400px;height:400px;border-radius:50%;
+  border:1px dashed rgba(201,168,76,.15);
+}
+.hero-crown{
+  font-size:120px;line-height:1;
+  animation:rotate 20s linear reverse infinite;
+  filter:drop-shadow(0 0 30px rgba(201,168,76,.3));
+}
+
+/* ═══════════════════════════════════════════════════
+   SECTION GÉNÉRALE
+══════════════════════════════════════════════════════ */
+.section-header{text-align:center;margin-bottom:56px}
+.section-eyebrow{
+  font-size:11px;font-weight:700;color:var(--or);letter-spacing:3px;text-transform:uppercase;
+  margin-bottom:12px;display:block;
+}
+.section-title{
+  font-family:var(--font-titre);font-size:clamp(28px,4vw,44px);font-weight:700;
+  line-height:1.2;margin-bottom:16px;
+}
+.section-sub{font-size:16px;color:rgba(248,245,238,.6);max-width:560px;margin:0 auto}
+.gold-line{
+  width:60px;height:2px;background:linear-gradient(90deg,transparent,var(--or),transparent);
+  margin:18px auto 0;
+}
+
+/* ═══════════════════════════════════════════════════
+   POURQUOI NOUS
+══════════════════════════════════════════════════════ */
+#pourquoi{padding:100px 0;background:var(--noir)}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.why-card{
+  padding:32px 28px;
+  background:linear-gradient(135deg,var(--noir2),var(--noir3));
+  border:1px solid var(--border-or);border-radius:var(--r);
+  transition:all .3s ease;position:relative;overflow:hidden;
+}
+.why-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--or),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.why-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-or);border-color:var(--border-or2)}
+.why-card:hover::before{opacity:1}
+.why-icon{font-size:36px;margin-bottom:16px;display:block}
+.why-title{font-family:var(--font-titre);font-size:20px;font-weight:700;margin-bottom:10px;color:var(--or2)}
+.why-text{font-size:14px;color:rgba(248,245,238,.65);line-height:1.7}
+
+/* ═══════════════════════════════════════════════════
+   SERVICES TABS
+══════════════════════════════════════════════════════ */
+#services{padding:100px 0;background:linear-gradient(180deg,var(--noir) 0%,var(--noir2) 100%)}
+.service-tabs{display:flex;gap:4px;background:var(--noir3);border-radius:10px;padding:4px;margin-bottom:40px;justify-content:center;border:1px solid var(--border-or)}
+.service-tab{
+  padding:12px 28px;border-radius:8px;font-size:14px;font-weight:600;border:none;
+  background:transparent;color:var(--gris);transition:all .2s;cursor:pointer;letter-spacing:.5px;
+}
+.service-tab.active{background:var(--or);color:var(--noir)}
+.service-tab:hover:not(.active){color:var(--or)}
+.service-panel{display:none;animation:fadeUp .4s ease}
+.service-panel.active{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.service-text h3{font-family:var(--font-titre);font-size:30px;font-weight:700;margin-bottom:16px;color:var(--or)}
+.service-text p{font-size:15px;color:rgba(248,245,238,.7);line-height:1.8;margin-bottom:20px}
+.service-list{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.service-list li{
+  display:flex;align-items:center;gap:12px;font-size:14px;color:rgba(248,245,238,.8);
+  padding:10px 14px;background:rgba(201,168,76,.05);border-radius:8px;
+  border-left:2px solid var(--or);list-style:none;
+}
+.service-list li::before{content:'✦';color:var(--or);font-size:10px;flex-shrink:0}
+.service-visual{
+  background:linear-gradient(135deg,var(--noir3),var(--noir2));
+  border:1px solid var(--border-or);border-radius:16px;
+  padding:40px;text-align:center;
+  box-shadow:var(--shadow-or);
+}
+.service-emoji{font-size:80px;display:block;margin-bottom:20px;filter:drop-shadow(0 0 20px rgba(201,168,76,.4))}
+.service-tagline{font-family:var(--font-titre);font-size:18px;color:var(--or2);font-style:italic}
+
+/* ═══════════════════════════════════════════════════
+   PROCESSUS
+══════════════════════════════════════════════════════ */
+#processus{padding:100px 0;background:var(--noir2)}
+.process-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;position:relative}
+.process-grid::before{
+  content:'';position:absolute;top:44px;left:10%;right:10%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--or),var(--or),var(--or),transparent);
+  opacity:.3;
+}
+.process-step{text-align:center;padding:0 16px;position:relative}
+.process-num{
+  width:88px;height:88px;border-radius:50%;
+  background:linear-gradient(135deg,var(--or-dark),var(--or));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-titre);font-size:28px;font-weight:900;color:var(--noir);
+  margin:0 auto 20px;
+  box-shadow:0 0 0 8px rgba(201,168,76,.1),0 0 0 16px rgba(201,168,76,.05);
+  transition:all .3s;
+}
+.process-step:hover .process-num{transform:scale(1.08);box-shadow:0 0 0 8px rgba(201,168,76,.2),0 8px 30px rgba(201,168,76,.3)}
+.process-step-title{font-family:var(--font-titre);font-size:16px;font-weight:700;margin-bottom:8px;color:var(--or2)}
+.process-step-text{font-size:13px;color:var(--gris);line-height:1.6}
+
+/* ═══════════════════════════════════════════════════
+   OFFRES
+══════════════════════════════════════════════════════ */
+#offres{padding:100px 0;background:var(--noir)}
+.offres-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;flex-wrap:wrap;gap:16px}
+.offres-filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{
+  padding:7px 18px;border-radius:30px;font-size:12px;font-weight:600;
+  border:1px solid var(--border-or);background:transparent;color:var(--gris);
+  cursor:pointer;transition:all .2s;letter-spacing:.5px;
+}
+.filter-btn.active,.filter-btn:hover{background:var(--or);color:var(--noir);border-color:var(--or)}
+.offres-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.offre-card{
+  background:var(--noir2);border:1px solid var(--border-or);border-radius:var(--r);
+  padding:24px;transition:all .3s;position:relative;overflow:hidden;
+}
+.offre-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--or-dark),var(--or));
+  transform:scaleX(0);transition:transform .3s;transform-origin:left;
+}
+.offre-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-or);border-color:var(--border-or2)}
+.offre-card:hover::after{transform:scaleX(1)}
+.offre-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;
+  margin-bottom:14px;letter-spacing:.5px;
+}
+.badge-new{background:rgba(201,168,76,.15);color:var(--or);border:1px solid var(--border-or)}
+.badge-urgent{background:rgba(192,57,43,.15);color:#e74c3c;border:1px solid rgba(192,57,43,.3)}
+.offre-title{font-family:var(--font-titre);font-size:19px;font-weight:700;margin-bottom:8px;color:var(--blanc)}
+.offre-company{font-size:13px;color:var(--or);font-weight:600;margin-bottom:12px}
+.offre-meta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.offre-meta span{font-size:12px;color:var(--gris);display:flex;align-items:center;gap:4px}
+.offre-desc{font-size:13px;color:rgba(248,245,238,.6);line-height:1.6;margin-bottom:18px}
+.offre-footer{display:flex;justify-content:space-between;align-items:center}
+.offre-date{font-size:11px;color:var(--gris)}
+.btn-postuler{
+  padding:8px 18px;background:var(--or);color:var(--noir);
+  border:none;border-radius:6px;font-size:12px;font-weight:700;
+  cursor:pointer;transition:all .2s;
+}
+.btn-postuler:hover{background:var(--or2);transform:scale(1.03)}
+.empty-state{
+  grid-column:1/-1;text-align:center;padding:60px 20px;
+  color:var(--gris);
+}
+.empty-state .empty-icon{font-size:48px;display:block;margin-bottom:16px;opacity:.5}
+
+/* ═══════════════════════════════════════════════════
+   FORMULAIRES
+══════════════════════════════════════════════════════ */
+#postuler,#employeur{padding:100px 0}
+#postuler{background:linear-gradient(135deg,var(--noir2),var(--noir3))}
+#employeur{background:var(--noir)}
+.form-container{
+  max-width:700px;margin:0 auto;
+  background:var(--noir2);border:1px solid var(--border-or);
+  border-radius:16px;padding:44px;
+  box-shadow:var(--shadow-or);
+}
+.form-title-bar{display:flex;align-items:center;gap:14px;margin-bottom:32px}
+.form-icon{
+  width:52px;height:52px;border-radius:12px;
+  background:linear-gradient(135deg,var(--or-dark),var(--or));
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+  flex-shrink:0;
+}
+.form-title{font-family:var(--font-titre);font-size:24px;font-weight:700}
+.form-subtitle{font-size:13px;color:var(--gris);margin-top:2px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-full{grid-column:span 2}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-label{font-size:11px;font-weight:700;color:var(--or);text-transform:uppercase;letter-spacing:.8px}
+.form-input{
+  padding:12px 14px;
+  background:var(--noir3);
+  border:1px solid rgba(201,168,76,.15);
+  border-radius:8px;color:var(--blanc);font-size:14px;outline:none;
+  transition:border .2s;width:100%;
+}
+.form-input:focus{border-color:var(--or)}
+.form-input::placeholder{color:rgba(248,245,238,.3)}
+select.form-input option{background:var(--noir3)}
+textarea.form-input{resize:vertical;min-height:100px}
+.form-file{
+  padding:20px;border:2px dashed rgba(201,168,76,.2);border-radius:8px;
+  text-align:center;cursor:pointer;transition:border .2s;background:var(--noir3);
+  font-size:13px;color:var(--gris);
+}
+.form-file:hover{border-color:var(--or)}
+.form-file input{display:none}
+.form-file .file-icon{font-size:28px;display:block;margin-bottom:8px}
+.form-submit{
+  width:100%;padding:15px;background:linear-gradient(135deg,var(--or-dark),var(--or));
+  color:var(--noir);border:none;border-radius:8px;font-size:15px;font-weight:700;
+  cursor:pointer;transition:all .25s;margin-top:8px;letter-spacing:.5px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.form-submit:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,168,76,.4)}
+.form-submit:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.form-success{
+  display:none;text-align:center;padding:32px;
+  background:rgba(46,125,82,.1);border:1px solid rgba(46,125,82,.3);border-radius:12px;
+  margin-top:16px;
+}
+.form-success .success-icon{font-size:48px;display:block;margin-bottom:12px}
+.form-success h4{font-family:var(--font-titre);font-size:20px;color:#4caf82;margin-bottom:8px}
+.form-success p{font-size:13px;color:var(--gris)}
+.form-note{
+  display:flex;gap:8px;align-items:flex-start;
+  background:rgba(201,168,76,.06);border:1px solid var(--border-or);border-radius:8px;
+  padding:12px;margin-top:14px;font-size:12px;color:var(--gris);
+}
+
+/* ═══════════════════════════════════════════════════
+   MODAL
+══════════════════════════════════════════════════════ */
+.overlay{
+  position:fixed;inset:0;z-index:2000;
+  background:rgba(0,0,0,.85);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:16px;
+}
+.overlay.open{display:flex}
+.modal{
+  background:var(--noir2);border:1px solid var(--border-or2);
+  border-radius:16px;width:100%;max-width:640px;max-height:90vh;overflow-y:auto;
+  box-shadow:0 24px 80px rgba(0,0,0,.6);animation:modalIn .3s ease;
+}
+@keyframes modalIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.modal-hdr{
+  padding:20px 24px;border-bottom:1px solid var(--border-or);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.modal-hdr h3{font-family:var(--font-titre);font-size:19px;font-weight:700;color:var(--or)}
+.modal-close{background:none;border:none;color:var(--gris);font-size:22px;cursor:pointer;transition:color .2s}
+.modal-close:hover{color:var(--or)}
+.modal-body{padding:24px}
+
+/* ═══════════════════════════════════════════════════
+   ADMIN
+══════════════════════════════════════════════════════ */
+#admin{display:none;padding:100px 0;background:var(--noir);min-height:100vh}
+#admin.visible{display:block}
+.admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;flex-wrap:wrap;gap:16px}
+.admin-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:28px}
+.kpi{
+  background:var(--noir2);border:1px solid var(--border-or);border-radius:var(--r);
+  padding:20px;text-align:center;
+}
+.kpi-val{font-family:var(--font-titre);font-size:32px;font-weight:700;color:var(--or);display:block}
+.kpi-lbl{font-size:11px;color:var(--gris);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+.admin-tabs{display:flex;gap:4px;background:var(--noir2);border-radius:8px;padding:4px;border:1px solid var(--border-or);margin-bottom:24px;width:fit-content}
+.adm-tab{
+  padding:9px 20px;border-radius:6px;font-size:13px;font-weight:600;border:none;
+  background:transparent;color:var(--gris);cursor:pointer;transition:all .2s;
+}
+.adm-tab.active{background:var(--or);color:var(--noir)}
+.adm-tab:hover:not(.active){color:var(--or)}
+.adm-panel{display:none}.adm-panel.active{display:block}
+.table-wrap{
+  background:var(--noir2);border:1px solid var(--border-or);
+  border-radius:var(--r);overflow:auto;
+}
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table th{
+  padding:12px 16px;font-size:10px;font-weight:700;text-transform:uppercase;
+  letter-spacing:1px;color:var(--or);text-align:left;
+  border-bottom:1px solid var(--border-or);background:rgba(201,168,76,.04);
+}
+.data-table td{padding:12px 16px;border-bottom:1px solid rgba(201,168,76,.07);color:rgba(248,245,238,.8)}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:rgba(201,168,76,.03)}
+.tag{padding:3px 10px;border-radius:4px;font-size:11px;font-weight:700}
+.tag-new{background:rgba(201,168,76,.15);color:var(--or)}
+.tag-ok{background:rgba(46,125,82,.15);color:#4caf82}
+.tag-ko{background:rgba(192,57,43,.15);color:#e74c3c}
+.tag-pending{background:rgba(255,165,0,.1);color:#ffa500}
+.act-btn{
+  padding:5px 11px;border-radius:5px;font-size:11px;font-weight:700;border:none;cursor:pointer;transition:all .15s;
+}
+.act-ok{background:rgba(46,125,82,.15);color:#4caf82;border:1px solid rgba(46,125,82,.2)}
+.act-ok:hover{background:rgba(46,125,82,.3)}
+.act-ko{background:rgba(192,57,43,.1);color:#e74c3c;border:1px solid rgba(192,57,43,.2)}
+.act-ko:hover{background:rgba(192,57,43,.25)}
+.act-eye{background:rgba(201,168,76,.1);color:var(--or);border:1px solid var(--border-or)}
+.act-eye:hover{background:rgba(201,168,76,.2)}
+.admin-actions-bar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+.search-adm{
+  padding:9px 14px;background:var(--noir3);border:1px solid var(--border-or);
+  border-radius:8px;color:var(--blanc);font-size:13px;outline:none;width:240px;
+}
+.search-adm:focus{border-color:var(--or)}
+.btn-export{
+  padding:9px 18px;background:transparent;border:1px solid var(--border-or2);
+  color:var(--or);border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;
+}
+.btn-export:hover{background:rgba(201,168,76,.1)}
+
+/* ═══════════════════════════════════════════════════
+   LOGIN ADMIN
+══════════════════════════════════════════════════════ */
+.admin-login{
+  max-width:380px;margin:0 auto;
+  background:var(--noir2);border:1px solid var(--border-or);
+  border-radius:16px;padding:40px;text-align:center;
+}
+.admin-login h2{font-family:var(--font-titre);font-size:24px;color:var(--or);margin-bottom:6px}
+.admin-login p{font-size:13px;color:var(--gris);margin-bottom:28px}
+.login-err{color:#e74c3c;font-size:12px;margin-top:8px;display:none}
+
+/* ═══════════════════════════════════════════════════
+   CONTACT
+══════════════════════════════════════════════════════ */
+#contact{padding:100px 0;background:var(--noir2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.contact-info h2{font-family:var(--font-titre);font-size:34px;font-weight:700;margin-bottom:20px}
+.contact-info h2 span{color:var(--or);font-style:italic}
+.contact-info p{font-size:15px;color:rgba(248,245,238,.65);line-height:1.8;margin-bottom:28px}
+.contact-item{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.contact-icon{
+  width:44px;height:44px;border-radius:10px;
+  background:rgba(201,168,76,.1);border:1px solid var(--border-or);
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+}
+.contact-detail strong{display:block;font-size:13px;color:var(--or);font-weight:600;margin-bottom:2px}
+.contact-detail span{font-size:13px;color:rgba(248,245,238,.65)}
+.wa-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:13px 26px;background:#25D366;color:#000;
+  border-radius:8px;font-size:14px;font-weight:700;
+  transition:all .25s;margin-top:12px;
+}
+.wa-btn:hover{background:#20bd5a;transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.3)}
+.map-box{
+  background:var(--noir3);border:1px solid var(--border-or);border-radius:14px;
+  overflow:hidden;height:280px;display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.map-placeholder{text-align:center;color:var(--gris)}
+.map-placeholder .map-icon{font-size:48px;display:block;margin-bottom:12px}
+.map-placeholder p{font-size:14px}
+.map-placeholder strong{color:var(--or)}
+
+/* ═══════════════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════════════════ */
+footer{
+  padding:60px 0 30px;
+  background:var(--noir);
+  border-top:1px solid var(--border-or);
+}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.footer-logo{font-family:var(--font-titre);font-size:26px;font-weight:700;color:var(--or);margin-bottom:14px}
+.footer-desc{font-size:13px;color:var(--gris);line-height:1.8;margin-bottom:20px}
+.footer-socials{display:flex;gap:10px}
+.social-link{
+  width:36px;height:36px;border-radius:8px;
+  background:rgba(201,168,76,.08);border:1px solid var(--border-or);
+  display:flex;align-items:center;justify-content:center;font-size:14px;
+  transition:all .2s;
+}
+.social-link:hover{background:var(--or);color:var(--noir)}
+.footer-col h4{font-size:12px;font-weight:700;color:var(--or);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul li a{font-size:13px;color:var(--gris);transition:color .2s}
+.footer-col ul li a:hover{color:var(--or)}
+.footer-bottom{
+  padding-top:24px;border-top:1px solid var(--border-or);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+}
+.footer-bottom p{font-size:12px;color:var(--gris)}
+.footer-bottom span{font-size:12px;color:var(--or)}
+
+/* ═══════════════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════════════════ */
+#toast-zone{position:fixed;bottom:24px;right:24px;z-index:3000;display:flex;flex-direction:column;gap:8px}
+.toast{
+  padding:13px 18px;border-radius:10px;font-size:13px;
+  box-shadow:0 8px 30px rgba(0,0,0,.4);animation:toastIn .3s ease;max-width:320px;
+  display:flex;align-items:center;gap:10px;
+}
+.toast-ok{background:var(--noir2);border:1px solid rgba(46,125,82,.4);color:var(--blanc)}
+.toast-err{background:var(--noir2);border:1px solid rgba(192,57,43,.4);color:var(--blanc)}
+.toast-info{background:var(--noir2);border:1px solid var(--border-or2);color:var(--blanc)}
+@keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+
+/* ═══════════════════════════════════════════════════
+   LOADER
+══════════════════════════════════════════════════════ */
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--noir);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:20px;
+}
+.loader-logo{font-family:var(--font-titre);font-size:32px;color:var(--or);animation:logoIn 1s ease}
+@keyframes logoIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+.loader-bar{width:200px;height:2px;background:rgba(201,168,76,.15);border-radius:2px;overflow:hidden}
+.loader-fill{height:100%;background:var(--or);border-radius:2px;animation:loading 1.5s ease forwards}
+@keyframes loading{from{width:0}to{width:100%}}
+
+/* ═══════════════════════════════════════════════════
+   TÉMOIGNAGES
+══════════════════════════════════════════════════════ */
+#temoignages{padding:100px 0;background:var(--noir)}
+.temoignages-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.temoignage-card{
+  padding:28px;background:var(--noir2);border:1px solid var(--border-or);border-radius:var(--r);
+  position:relative;
+}
+.temoignage-card::before{
+  content:'\201C';font-family:var(--font-titre);font-size:72px;color:var(--or);
+  position:absolute;top:-10px;left:20px;line-height:1;opacity:.3;
+}
+.temoignage-text{font-size:14px;color:rgba(248,245,238,.7);line-height:1.8;margin-bottom:18px;font-style:italic}
+.temoignage-author{display:flex;align-items:center;gap:12px}
+.temoignage-avatar{
+  width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(135deg,var(--or-dark),var(--or));
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--noir);
+  flex-shrink:0;
+}
+.temoignage-name{font-weight:700;font-size:14px;color:var(--blanc)}
+.temoignage-role{font-size:12px;color:var(--or)}
+.stars{color:var(--or);font-size:12px;margin-bottom:12px;letter-spacing:2px}
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════════ */
+@media(max-width:900px){
+  .hero-visual{display:none}
+  .service-panel.active{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .process-grid::before{display:none}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .nav-burger{display:flex}
+  .form-grid{grid-template-columns:1fr}
+  .form-full{grid-column:span 1}
+  .hero-stats{gap:24px}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-btns{flex-direction:column}
+  .hero-btns button, .hero-btns a{width:100%;justify-content:center}
+  .service-tabs{flex-direction:column}
+  .service-tab{text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">✦ Divine Privilege</div>
+  <div style="font-size:12px;color:var(--gris);letter-spacing:3px;text-transform:uppercase;margin-top:-12px">Cabinet de Recrutement</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- GRAIN TEXTURE -->
+<div class="bg-grain"></div>
+
+<!-- PARTICLES -->
+<div id="particles"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">
+    ✦ Divine Privilege
+    <span>Cabinet de Recrutement</span>
+  </div>
+  <div class="nav-links">
+    <a href="#pourquoi">Pourquoi nous</a>
+    <a href="#services">Services</a>
+    <a href="#offres">Offres</a>
+    <a href="#postuler">Postuler</a>
+    <a href="#contact">Contact</a>
+    <a href="#admin" onclick="showAdminLogin()">Admin</a>
+    <button class="nav-cta" onclick="scrollTo('#postuler')">Déposer un dossier</button>
+  </div>
+  <button class="nav-burger" id="nav-burger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="nav-mobile" id="nav-mobile">
+  <button class="nav-close" onclick="toggleMobileNav()">✕</button>
+  <a href="#pourquoi" onclick="toggleMobileNav()">Pourquoi nous</a>
+  <a href="#services" onclick="toggleMobileNav()">Services</a>
+  <a href="#offres" onclick="toggleMobileNav()">Offres</a>
+  <a href="#postuler" onclick="toggleMobileNav()">Postuler</a>
+  <a href="#contact" onclick="toggleMobileNav()">Contact</a>
+  <a href="#admin" onclick="toggleMobileNav();showAdminLogin()">Admin</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="container" style="position:relative">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span></span>Votre avenir professionnel commence ici
+      </div>
+      <h1 class="hero-title">
+        Trouvez le talent<br>ou l'opportunité<br><span class="gold">parfaite</span>
+      </h1>
+      <p class="hero-sub">
+        Marre de chercher sans succès ? Le cabinet de recrutement <strong>Divine Privilege</strong> devient votre meilleur allié. Que vous soyez un talent en quête d'opportunités ou une entreprise à la recherche de la perle rare.
+      </p>
+      <div class="hero-btns">
+        <button class="btn-or" onclick="scrollTo('#postuler')">📂 Déposer mon dossier</button>
+        <button class="btn-outline-or" onclick="scrollTo('#offres')">💼 Voir les offres</button>
+      </div>
+      <div class="hero-stats">
+        <div><span class="hero-stat-val" id="stat-cand">0</span><span class="hero-stat-lbl">Candidats</span></div>
+        <div><span class="hero-stat-val" id="stat-offres">0</span><span class="hero-stat-lbl">Offres actives</span></div>
+        <div><span class="hero-stat-val">✦</span><span class="hero-stat-lbl">Bénin & diaspora</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <span class="hero-crown">✦</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ POURQUOI NOUS ═══ -->
+<section id="pourquoi">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Nos engagements</span>
+      <h2 class="section-title">Pourquoi choisir<br>Divine Privilege ?</h2>
+      <p class="section-sub">Nous traitons chaque dossier avec soin, professionnalisme et expertise</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="why-icon">✅</span>
+        <div class="why-title">Simplicité</div>
+        <p class="why-text">Un processus fluide pour connecter employés et employeurs. Déposez votre dossier en ligne en quelques minutes depuis n'importe où.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">🏆</span>
+        <div class="why-title">Expertise</div>
+        <p class="why-text">Nous traitons vos dossiers avec rigueur et fournissons des candidats hautement qualifiés, adaptés précisément à vos besoins.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">🤝</span>
+        <div class="why-title">Accompagnement</div>
+        <p class="why-text">Besoin d'un boost en informatique ? Notre centre de formation vous met à jour pour le marché de l'emploi actuel.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">🌍</span>
+        <div class="why-title">Ancrage local</div>
+        <p class="why-text">Basés à Aplahoué-Azovè, Bénin, nous connaissons le tissu économique local et connectons les talents béninois au monde.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">⚡</span>
+        <div class="why-title">Réactivité</div>
+        <p class="why-text">Traitement rapide des dossiers et retour garanti. Votre temps est précieux — nous respectons les délais convenus.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">🔒</span>
+        <div class="why-title">Confidentialité</div>
+        <p class="why-text">Vos informations personnelles et vos dossiers sont traités avec la plus stricte confidentialité et sécurité.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Ce que nous faisons</span>
+      <h2 class="section-title">Nos services sur mesure</h2>
+      <p class="section-sub">Qu'il s'agisse d'un candidat, d'un employeur ou d'une formation, nous avons la solution</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="service-tabs">
+      <button class="service-tab active" onclick="showServiceTab('candidats',this)">👤 Candidats</button>
+      <button class="service-tab" onclick="showServiceTab('employeurs',this)">🏢 Employeurs</button>
+      <button class="service-tab" onclick="showServiceTab('formation',this)">💻 Formation</button>
+    </div>
+    <div id="tab-candidats" class="service-panel active">
+      <div class="service-text">
+        <h3>Trouvez votre emploi idéal</h3>
+        <p>Divine Privilege vous accompagne à chaque étape de votre recherche d'emploi. Nous valorisons votre profil et vous connectons aux meilleures opportunités.</p>
+        <ul class="service-list">
+          <li>Dépôt de dossier complet en ligne (CV + diplômes)</li>
+          <li>Analyse et valorisation de votre profil</li>
+          <li>Matching avec les offres correspondantes</li>
+          <li>Préparation aux entretiens</li>
+          <li>Suivi personnalisé jusqu'à l'embauche</li>
+          <li>Accompagnement contrat et intégration</li>
+        </ul>
+        <button class="btn-or" onclick="scrollTo('#postuler')">📂 Déposer mon dossier →</button>
+      </div>
+      <div class="service-visual">
+        <span class="service-emoji">🎯</span>
+        <div class="service-tagline">"Votre talent mérite<br>la bonne entreprise"</div>
+        <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px">
+          <div style="background:rgba(201,168,76,.08);border:1px solid var(--border-or);border-radius:8px;padding:12px;font-size:13px;color:var(--gris)">
+            📞 <strong style="color:var(--or)">Gratuit</strong> pour les candidats
+          </div>
+          <div style="background:rgba(201,168,76,.08);border:1px solid var(--border-or);border-radius:8px;padding:12px;font-size:13px;color:var(--gris)">
+            🔐 Dossier traité sous <strong style="color:var(--or)">48h</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="tab-employeurs" class="service-panel">
+      <div class="service-text">
+        <h3>Recrutez la perle rare</h3>
+        <p>Confiez-nous vos exigences, nous sélectionnons pour vous les meilleurs profils. Fini les CV non ciblés — nous vous envoyons uniquement des candidats qualifiés.</p>
+        <ul class="service-list">
+          <li>Publication de vos offres sur la plateforme</li>
+          <li>Présélection rigoureuse des candidatures</li>
+          <li>Envoi des profils les plus adaptés</li>
+          <li>Organisation des entretiens</li>
+          <li>Suivi post-embauche (période d'essai)</li>
+          <li>Service de remplacement garanti si besoin</li>
+        </ul>
+        <button class="btn-or" onclick="scrollTo('#employeur')">💼 Publier une offre →</button>
+      </div>
+      <div class="service-visual">
+        <span class="service-emoji">🏢</span>
+        <div class="service-tagline">"Le bon candidat,<br>au bon moment"</div>
+        <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px">
+          <div style="background:rgba(201,168,76,.08);border:1px solid var(--border-or);border-radius:8px;padding:12px;font-size:13px;color:var(--gris)">
+            ⚡ Profils livrés sous <strong style="color:var(--or)">72h</strong>
+          </div>
+          <div style="background:rgba(201,168,76,.08);border:1px solid var(--border-or);border-radius:8px;padding:12px;font-size:13px;color:var(--gris)">
+            🔄 <strong style="color:var(--or)">Remplacement</strong> garanti si nécessaire
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="tab-formation" class="service-panel">
+      <div class="service-text">
+        <h3>Formation informatique</h3>
+        <p>Notre centre de formation vous donne les compétences numériques indispensables sur le marché de l'emploi actuel. Pratique, rapide et certifié.</p>
+        <ul class="service-list">
+          <li>Bureautique (Word, Excel, PowerPoint)</li>
+          <li>Internet & outils de communication</li>
+          <li>Comptabilité informatisée</li>
+          <li>Gestion de données & bases de données</li>
+          <li>Réseaux sociaux professionnels</li>
+          <li>Certificat de formation délivré</li>
+        </ul>
+        <button class="btn-or" onclick="scrollTo('#contact')">📚 S'inscrire en formation →</button>
+      </div>
+      <div class="service-visual">
+        <span class="service-emoji">💻</span>
+        <div class="service-tagline">"Maîtrisez les outils<br>du monde professionnel"</div>
+        <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px">
+          <div style="background:rgba(201,168,76,.08);border:1px solid var(--border-or);border-radius:8px;padding:12px;font-size:13px;color:var(--gris)">
+            📜 <strong style="color:var(--or)">Certificat</strong> reconnu délivré
+          </div>
+          <div style="background:rgba(201,168,76,.08);border:1px solid var(--border-or);border-radius:8px;padding:12px;font-size:13px;color:var(--gris)">
+            📍 Présentiel à <strong style="color:var(--or)">Aplahoué-Azovè</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCESSUS ═══ -->
+<section id="processus">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Comment ça marche</span>
+      <h2 class="section-title">Un processus simple<br>et transparent</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="process-grid">
+      <div class="process-step"><div class="process-num">1</div><div class="process-step-title">Dépôt du dossier</div><p class="process-step-text">Remplissez le formulaire en ligne ou déposez physiquement à Aplahoué-Azovè</p></div>
+      <div class="process-step"><div class="process-num">2</div><div class="process-step-title">Analyse du profil</div><p class="process-step-text">Notre équipe examine votre dossier et identifie les meilleures opportunités</p></div>
+      <div class="process-step"><div class="process-num">3</div><div class="process-step-title">Matching & Contact</div><p class="process-step-text">Nous vous contactons sous 48h avec les offres correspondant à votre profil</p></div>
+      <div class="process-step"><div class="process-num">4</div><div class="process-step-title">Entretien & Sélection</div><p class="process-step-text">Nous organisons et encadrons les entretiens avec les employeurs partenaires</p></div>
+      <div class="process-step"><div class="process-num">5</div><div class="process-step-title">Placement réussi</div><p class="process-step-text">Contrat signé, intégration accompagnée et suivi pendant la période d'essai</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ OFFRES ═══ -->
+<section id="offres">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Opportunités du moment</span>
+      <h2 class="section-title">Offres d'emploi actives</h2>
+      <p class="section-sub">Des postes ouverts actuellement — déposez votre candidature directement</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="offres-header">
+      <div class="offres-filters">
+        <button class="filter-btn active" onclick="filterOffres('all',this)">Toutes</button>
+        <button class="filter-btn" onclick="filterOffres('informatique',this)">Informatique</button>
+        <button class="filter-btn" onclick="filterOffres('commerce',this)">Commerce</button>
+        <button class="filter-btn" onclick="filterOffres('administration',this)">Administration</button>
+        <button class="filter-btn" onclick="filterOffres('sante',this)">Santé</button>
+        <button class="filter-btn" onclick="filterOffres('education',this)">Éducation</button>
+      </div>
+    </div>
+    <div class="offres-grid" id="offres-grid">
+      <div class="empty-state" id="offres-empty" style="display:none">
+        <span class="empty-icon">💼</span>
+        <p>Aucune offre dans cette catégorie pour le moment.<br>Déposez votre dossier et nous vous contacterons.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FORMULAIRE CANDIDAT ═══ -->
+<section id="postuler">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Candidats</span>
+      <h2 class="section-title">Déposez votre dossier</h2>
+      <p class="section-sub">Rejoignez notre base de talents. Dépôt 100% en ligne, traitement sous 48h</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="form-container">
+      <div class="form-title-bar">
+        <div class="form-icon">📂</div>
+        <div><div class="form-title">Formulaire candidat</div><div class="form-subtitle">Tous les champs marqués * sont obligatoires</div></div>
+      </div>
+      <div class="form-grid" id="form-cand-grid">
+        <div class="form-group"><div class="form-label">Nom *</div><input class="form-input" id="c-nom" placeholder="Votre nom"></div>
+        <div class="form-group"><div class="form-label">Prénom *</div><input class="form-input" id="c-prenom" placeholder="Votre prénom"></div>
+        <div class="form-group"><div class="form-label">Téléphone / WhatsApp *</div><input class="form-input" id="c-tel" placeholder="+229..."></div>
+        <div class="form-group"><div class="form-label">Email</div><input class="form-input" type="email" id="c-email" placeholder="votre@email.com"></div>
+        <div class="form-group"><div class="form-label">Poste recherché *</div><input class="form-input" id="c-poste" placeholder="Ex: Comptable, Infirmier..."></div>
+        <div class="form-group"><div class="form-label">Secteur</div>
+          <select class="form-input" id="c-secteur">
+            <option value="">-- Choisir --</option>
+            <option>Informatique & Technologie</option>
+            <option>Commerce & Vente</option>
+            <option>Administration & Gestion</option>
+            <option>Santé & Médecine</option>
+            <option>Éducation & Formation</option>
+            <option>Finance & Comptabilité</option>
+            <option>BTP & Travaux</option>
+            <option>Agriculture & Élevage</option>
+            <option>Hôtellerie & Restauration</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="form-group"><div class="form-label">Niveau d'études *</div>
+          <select class="form-input" id="c-niveau">
+            <option value="">-- Choisir --</option>
+            <option>BEPC / Brevet</option>
+            <option>BAC</option>
+            <option>BAC+2 / BTS / DUT</option>
+            <option>Licence (BAC+3)</option>
+            <option>Master (BAC+5)</option>
+            <option>Doctorat</option>
+            <option>Formation professionnelle</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="form-group"><div class="form-label">Années d'expérience</div>
+          <select class="form-input" id="c-experience">
+            <option value="0">Débutant (0 an)</option>
+            <option value="1">1-2 ans</option>
+            <option value="3">3-5 ans</option>
+            <option value="5">5-10 ans</option>
+            <option value="10">10+ ans</option>
+          </select>
+        </div>
+        <div class="form-group form-full"><div class="form-label">Ville de résidence *</div><input class="form-input" id="c-ville" placeholder="Ex: Cotonou, Azovè, Paris..."></div>
+        <div class="form-group form-full"><div class="form-label">Résumé du profil / Compétences clés</div><textarea class="form-input" id="c-profil" placeholder="Décrivez votre profil, vos compétences principales et votre disponibilité..."></textarea></div>
+        <div class="form-group form-full">
+          <div class="form-label">CV (PDF ou image)</div>
+          <label class="form-file" id="cv-label" for="cv-file">
+            <span class="file-icon">📄</span>
+            <span id="cv-name">Cliquer pour joindre votre CV (PDF recommandé)</span>
+            <input type="file" id="cv-file" accept=".pdf,.doc,.docx,.jpg,.png" onchange="handleCVFile(this)">
+          </label>
+        </div>
+      </div>
+      <div class="form-note">
+        <span>📲</span>
+        <span>Vous recevrez un accusé de réception par WhatsApp dès validation de votre dossier. Code de suivi communiqué sous 48h.</span>
+      </div>
+      <button class="form-submit" id="btn-postuler" onclick="soumettreCandidat()">
+        📤 Envoyer mon dossier
+      </button>
+      <div class="form-success" id="cand-success">
+        <span class="success-icon">🎉</span>
+        <h4>Dossier envoyé avec succès !</h4>
+        <p id="cand-code">Votre code de suivi vous sera communiqué par WhatsApp dans les 48h.<br>Merci de votre confiance en Divine Privilege.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FORMULAIRE EMPLOYEUR ═══ -->
+<section id="employeur">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Employeurs</span>
+      <h2 class="section-title">Publiez votre offre</h2>
+      <p class="section-sub">Confiez-nous votre besoin en recrutement — nous trouvons le profil parfait</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="form-container">
+      <div class="form-title-bar">
+        <div class="form-icon">🏢</div>
+        <div><div class="form-title">Formulaire employeur</div><div class="form-subtitle">Décrivez le poste à pourvoir</div></div>
+      </div>
+      <div class="form-grid" id="form-emp-grid">
+        <div class="form-group form-full"><div class="form-label">Nom de l'entreprise *</div><input class="form-input" id="e-entreprise" placeholder="Raison sociale de l'entreprise"></div>
+        <div class="form-group"><div class="form-label">Contact responsable *</div><input class="form-input" id="e-contact" placeholder="Nom du responsable RH"></div>
+        <div class="form-group"><div class="form-label">Téléphone / WhatsApp *</div><input class="form-input" id="e-tel" placeholder="+229..."></div>
+        <div class="form-group"><div class="form-label">Email professionnel</div><input class="form-input" type="email" id="e-email" placeholder="rh@entreprise.com"></div>
+        <div class="form-group"><div class="form-label">Poste à pourvoir *</div><input class="form-input" id="e-poste" placeholder="Intitulé exact du poste"></div>
+        <div class="form-group"><div class="form-label">Secteur d'activité</div>
+          <select class="form-input" id="e-secteur">
+            <option value="">-- Choisir --</option>
+            <option>Informatique & Technologie</option>
+            <option>Commerce & Distribution</option>
+            <option>Santé</option>
+            <option>Éducation</option>
+            <option>Finance & Banque</option>
+            <option>BTP</option>
+            <option>ONG / Association</option>
+            <option>Agriculture</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="form-group"><div class="form-label">Nombre de postes</div><input class="form-input" type="number" id="e-nb" placeholder="1" min="1"></div>
+        <div class="form-group"><div class="form-label">Type de contrat</div>
+          <select class="form-input" id="e-contrat">
+            <option>CDI</option><option>CDD</option><option>Stage</option>
+            <option>Temps partiel</option><option>Mission</option><option>À définir</option>
+          </select>
+        </div>
+        <div class="form-group"><div class="form-label">Niveau d'études requis</div>
+          <select class="form-input" id="e-niveau">
+            <option value="">-- Choisir --</option>
+            <option>BEPC minimum</option><option>BAC minimum</option>
+            <option>BAC+2 minimum</option><option>Licence minimum</option>
+            <option>Master minimum</option><option>Peu importe</option>
+          </select>
+        </div>
+        <div class="form-group"><div class="form-label">Salaire proposé (F CFA)</div><input class="form-input" id="e-salaire" placeholder="Ex: 80 000 ou À négocier"></div>
+        <div class="form-group form-full"><div class="form-label">Lieu de travail</div><input class="form-input" id="e-lieu" placeholder="Ville, quartier..."></div>
+        <div class="form-group form-full"><div class="form-label">Description du profil recherché *</div><textarea class="form-input" id="e-profil" placeholder="Compétences requises, expérience souhaitée, missions principales..."></textarea></div>
+        <div class="form-group form-full"><div class="form-label">Date limite de dépôt</div><input class="form-input" type="date" id="e-deadline"></div>
+      </div>
+      <div class="form-note">
+        <span>💡</span>
+        <span>Nous vous envoyons les 3 meilleurs profils présélectionnés sous 72h. Service personnalisé et confidentiel.</span>
+      </div>
+      <button class="form-submit" id="btn-employeur" onclick="soumettreEmployeur()">
+        🚀 Publier l'offre d'emploi
+      </button>
+      <div class="form-success" id="emp-success">
+        <span class="success-icon">✅</span>
+        <h4>Offre publiée avec succès !</h4>
+        <p>Notre équipe traite votre demande. Vous recevrez les premiers profils sous 72h par WhatsApp ou email.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TÉMOIGNAGES ═══ -->
+<section id="temoignages">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Ils nous font confiance</span>
+      <h2 class="section-title">Ce que disent<br>nos clients</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="temoignages-grid">
+      <div class="temoignage-card">
+        <div class="stars">★★★★★</div>
+        <p class="temoignage-text">Grâce à Divine Privilege, j'ai trouvé un emploi stable en seulement 3 semaines. L'équipe est professionnelle, à l'écoute et efficace. Je recommande vivement !</p>
+        <div class="temoignage-author"><div class="temoignage-avatar">AK</div><div><div class="temoignage-name">Adjoua K.</div><div class="temoignage-role">Comptable — Cotonou</div></div></div>
+      </div>
+      <div class="temoignage-card">
+        <div class="stars">★★★★★</div>
+        <p class="temoignage-text">En tant qu'employeur, j'ai confié mon besoin à Divine Privilege. En 4 jours j'avais 3 excellents candidats pré-sélectionnés. Le recrutement a été finalisé en 1 semaine.</p>
+        <div class="temoignage-author"><div class="temoignage-avatar">MB</div><div><div class="temoignage-name">M. Bossou</div><div class="temoignage-role">DG Entreprise — Azovè</div></div></div>
+      </div>
+      <div class="temoignage-card">
+        <div class="stars">★★★★★</div>
+        <p class="temoignage-text">La formation informatique de Divine Privilege m'a permis de maîtriser Excel et Word. Maintenant je gère la comptabilité de mon employeur avec confiance !</p>
+        <div class="temoignage-author"><div class="temoignage-avatar">FL</div><div><div class="temoignage-name">Fidèle L.</div><div class="temoignage-role">Stagiaire formé — Aplahoué</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2>Contactez<br><span>Divine Privilege</span></h2>
+        <p>Ensemble, vers de nouveaux exploits ! Notre équipe est disponible 6j/7 pour répondre à toutes vos questions sur le recrutement, les formations et les opportunités.</p>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-detail">
+            <strong>Téléphone / WhatsApp</strong>
+            <span>01 91 66 77 27 &nbsp;|&nbsp; 01 48 50 06 13 &nbsp;|&nbsp; 01 94 56 49 06</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div class="contact-detail">
+            <strong>Email</strong>
+            <span>jeanpaulbognon3@gmail.com</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-detail">
+            <strong>Adresse physique</strong>
+            <span>Aplahoué-Azovè, Bénin<br>Dépôt de dossiers en personne</span>
+          </div>
+        </div>
+        <a href="https://wa.me/2290191667727?text=Bonjour%20Divine%20Privilege%2C%20je%20souhaite%20des%20informations" target="_blank" class="wa-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.5 2.5C6.53 2.5 2.5 6.53 2.5 11.5c0 1.8.5 3.5 1.4 5L2.5 22l5.6-1.4A9.01 9.01 0 0011.5 21.5c4.97 0 9-4.03 9-9s-4.03-9-9-9zM11.5 19.5a7 7 0 01-3.6-1l-.25-.15-2.65.7.7-2.6-.16-.27A7 7 0 1111.5 19.5z"/></svg>
+          Discuter sur WhatsApp
+        </a>
+      </div>
+      <div>
+        <div class="map-box">
+          <div class="map-placeholder">
+            <span class="map-icon">📍</span>
+            <p><strong>Aplahoué-Azovè</strong><br>Couffo, Bénin<br><span style="color:var(--or);font-size:12px">Horaires: Lun-Sam 7h-18h</span></p>
+          </div>
+        </div>
+        <div style="margin-top:20px;padding:20px;background:var(--noir3);border:1px solid var(--border-or);border-radius:12px">
+          <div style="font-size:12px;font-weight:700;color:var(--or);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px">Horaires d'ouverture</div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--gris)">
+            <div style="display:flex;justify-content:space-between"><span>Lundi – Vendredi</span><span style="color:var(--or)">07h00 – 18h00</span></div>
+            <div style="display:flex;justify-content:space-between"><span>Samedi</span><span style="color:var(--or)">08h00 – 16h00</span></div>
+            <div style="display:flex;justify-content:space-between"><span>Dimanche</span><span style="color:var(--gris)">Fermé</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ADMIN ═══ -->
+<section id="admin">
+  <div class="container">
+    <!-- LOGIN -->
+    <div id="admin-login-zone">
+      <div class="section-header">
+        <span class="section-eyebrow">Espace privé</span>
+        <h2 class="section-title">Accès Administrateur</h2>
+        <div class="gold-line"></div>
+      </div>
+      <div class="admin-login">
+        <h2>🔐 Admin</h2>
+        <p>Divine Privilege — Gestion interne</p>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="form-group"><div class="form-label">Identifiant</div><input class="form-input" id="adm-user" placeholder="admin"></div>
+          <div class="form-group"><div class="form-label">Mot de passe</div><input class="form-input" type="password" id="adm-pw" placeholder="••••••" onkeydown="if(event.key==='Enter')loginAdmin()"></div>
+          <button class="form-submit" onclick="loginAdmin()">🔓 Connexion</button>
+          <div class="login-err" id="login-err">Identifiants incorrects</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="admin-dashboard" style="display:none">
+      <div class="admin-header">
+        <div>
+          <h2 style="font-family:var(--font-titre);font-size:28px;color:var(--or)">Tableau de bord</h2>
+          <p style="font-size:13px;color:var(--gris)">Divine Privilege — Gestion des candidatures et offres</p>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn-export" onclick="exportCSV()">⬇️ Export CSV</button>
+          <button class="btn-export" style="color:var(--rouge)" onclick="logoutAdmin()">🚪 Déconnexion</button>
+        </div>
+      </div>
+      <div class="admin-kpis">
+        <div class="kpi"><span class="kpi-val" id="adm-nb-cand">0</span><div class="kpi-lbl">Candidatures</div></div>
+        <div class="kpi"><span class="kpi-val" id="adm-nb-offres">0</span><div class="kpi-lbl">Offres publiées</div></div>
+        <div class="kpi"><span class="kpi-val" id="adm-nb-acc">0</span><div class="kpi-lbl">Dossiers acceptés</div></div>
+        <div class="kpi"><span class="kpi-val" id="adm-nb-pending">0</span><div class="kpi-lbl">En attente</div></div>
+      </div>
+      <div class="admin-tabs">
+        <button class="adm-tab active" onclick="admTab('candidatures',this)">📂 Candidatures</button>
+        <button class="adm-tab" onclick="admTab('offres',this)">💼 Offres</button>
+        <button class="adm-tab" onclick="admTab('stats',this)">📊 Statistiques</button>
+      </div>
+      <!-- Candidatures -->
+      <div class="adm-panel active" id="adm-candidatures">
+        <div class="admin-actions-bar">
+          <input class="search-adm" id="search-cand" placeholder="🔍 Rechercher un candidat..." oninput="renderCandidatures()">
+          <select class="form-input" id="filter-statut" style="width:160px;padding:9px" onchange="renderCandidatures()">
+            <option value="">Tous statuts</option>
+            <option value="en_attente">En attente</option>
+            <option value="accepte">Accepté</option>
+            <option value="refuse">Refusé</option>
+          </select>
+          <button class="btn-export" onclick="clearAllData('candidatures')">🗑 Effacer tout</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Nom complet</th><th>Poste recherché</th><th>Téléphone</th><th>Niveau</th><th>Ville</th><th>Date</th><th>Statut</th><th>Actions</th></tr></thead>
+            <tbody id="cand-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Offres -->
+      <div class="adm-panel" id="adm-offres">
+        <div class="admin-actions-bar">
+          <input class="search-adm" id="search-offres" placeholder="🔍 Rechercher une offre..." oninput="renderAdmOffres()">
+          <button class="btn-export" onclick="clearAllData('offres')">🗑 Effacer tout</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Entreprise</th><th>Poste</th><th>Contrat</th><th>Contact</th><th>Téléphone</th><th>Date</th><th>Statut</th><th>Actions</th></tr></thead>
+            <tbody id="offres-adm-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Stats -->
+      <div class="adm-panel" id="adm-stats">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px" id="stats-grid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">✦ Divine Privilege</div>
+        <p class="footer-desc">Cabinet de recrutement d'excellence basé à Aplahoué-Azovè, Bénin. Ensemble, vers de nouveaux exploits.</p>
+        <div class="footer-socials">
+          <a href="https://wa.me/2290191667727" target="_blank" class="social-link">💬</a>
+          <a href="mailto:jeanpaulbognon3@gmail.com" class="social-link">📧</a>
+          <a href="tel:+22901916677127" class="social-link">📞</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#postuler">Candidats</a></li>
+          <li><a href="#employeur">Employeurs</a></li>
+          <li><a href="#services">Formation IT</a></li>
+          <li><a href="#processus">Notre processus</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+2290191667727">01 91 66 77 27</a></li>
+          <li><a href="tel:+2290148500613">01 48 50 06 13</a></li>
+          <li><a href="tel:+2290194564906">01 94 56 49 06</a></li>
+          <li><a href="mailto:jeanpaulbognon3@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Divine Privilege. Tous droits réservés.</p>
+      <span>Aplahoué-Azovè, Bénin 🇧🇯</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL DÉTAIL CANDIDAT -->
+<div class="overlay" id="modal-cand">
+  <div class="modal">
+    <div class="modal-hdr"><h3>📂 Dossier candidat</h3><button class="modal-close" onclick="closeOverlay('modal-cand')">✕</button></div>
+    <div class="modal-body" id="modal-cand-body"></div>
+  </div>
+</div>
+
+<!-- MODAL POSTULER SUR OFFRE -->
+<div class="overlay" id="modal-postuler">
+  <div class="modal">
+    <div class="modal-hdr"><h3 id="modal-postuler-title">📤 Postuler à l'offre</h3><button class="modal-close" onclick="closeOverlay('modal-postuler')">✕</button></div>
+    <div class="modal-body">
+      <div style="background:rgba(201,168,76,.06);border:1px solid var(--border-or);border-radius:10px;padding:16px;margin-bottom:20px;font-size:13px;color:var(--gris)" id="modal-offre-detail"></div>
+      <div class="form-grid">
+        <div class="form-group"><div class="form-label">Nom complet *</div><input class="form-input" id="mp-nom" placeholder="Votre nom"></div>
+        <div class="form-group"><div class="form-label">Téléphone *</div><input class="form-input" id="mp-tel" placeholder="+229..."></div>
+        <div class="form-group form-full"><div class="form-label">Email</div><input class="form-input" id="mp-email" placeholder="email@..."></div>
+        <div class="form-group form-full"><div class="form-label">Message de motivation</div><textarea class="form-input" id="mp-msg" placeholder="Pourquoi postulez-vous à ce poste ?"></textarea></div>
+      </div>
+      <button class="form-submit" id="btn-mp" onclick="soumettrePostulationOffre()">📤 Envoyer ma candidature</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-zone"></div>
+
+<!-- ═══ FIREBASE ═══ -->
+<script type="module">
+import{initializeApp}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import{getFirestore,collection,addDoc,getDocs,onSnapshot,doc,updateDoc,deleteDoc,query,orderBy,limit}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+const cfg={apiKey:'AIzaSyDCqoYZLBK0ipbotTejMCAvYGxrkomGIGk',authDomain:'dpgestpro.firebaseapp.com',projectId:'dpgestpro',storageBucket:'dpgestpro.firebasestorage.app',messagingSenderId:'795000345158',appId:'1:795000345158:web:b33a6f77ce9e98bff87047'};
+const app=initializeApp(cfg);
+const db=getFirestore(app);
+window.FB={db,collection,addDoc,getDocs,onSnapshot,doc,updateDoc,deleteDoc,query,orderBy,limit,ready:true};
+console.log('Firebase pret - Divine Privilege');
+window._fbReady=true;
+if(typeof window._onFbReady==='function')window._onFbReady();
+</script>
+
+<!-- ═══ SCRIPT PRINCIPAL ═══ -->
+<script>
+'use strict';
+
+// ── CONSTANTES
+var WA_NUM='2290191667727';
+var ADMIN_CREDS={admin:'DP@2026',jp:'DP@2026'};
+var _admin=null;
+var _currentOffreId=null;
+var DB={candidats:[],offres:[]};
+
+// ── OFFRES PAR DÉFAUT (démo)
+var OFFRES_DEFAULT=[
+  {id:'o1',entreprise:'Société Commerciale AZOVE',poste:'Comptable',secteur:'Finance & Comptabilité',contrat:'CDI',niveau:'BAC+2 minimum',salaire:'80 000 F',lieu:'Azovè, Bénin',profil:'Maîtrise Excel, comptabilité générale, 2 ans exp.',contact:'RH Azovè',tel:'01 91 66 77 27',statut:'active',date:new Date().toISOString(),urgent:false},
+  {id:'o2',entreprise:'Clinique Médicale du Couffo',poste:'Infirmier(e)',secteur:'Santé',contrat:'CDI',niveau:'BAC+2 minimum',salaire:'À négocier',lieu:'Aplahoué, Bénin',profil:'Diplôme infirmier, expérience en soins requis.',contact:'Direction',tel:'01 48 50 06 13',statut:'active',date:new Date().toISOString(),urgent:true},
+  {id:'o3',entreprise:'École Primaire Privée',poste:'Enseignant(e) CE2',secteur:'Éducation',contrat:'CDD',niveau:'BAC minimum',salaire:'60 000 F',lieu:'Aplahoué, Bénin',profil:'Licence en éducation ou équivalent. Patience et pédagogie requises.',contact:'Directeur',tel:'01 94 56 49 06',statut:'active',date:new Date().toISOString(),urgent:false},
+  {id:'o4',entreprise:'ONG Développement Local',poste:'Chargé(e) de programme',secteur:'ONG / Association',contrat:'CDD',niveau:'Licence minimum',salaire:'150 000 F',lieu:'Cotonou, Bénin',profil:'Exp. gestion de projets, rédaction rapports, anglais apprécié.',contact:'RH ONG',tel:'01 91 66 77 27',statut:'active',date:new Date().toISOString(),urgent:false},
+  {id:'o5',entreprise:'Entreprise BTP Bénin',poste:'Maçon qualifié',secteur:'BTP & Travaux',contrat:'Mission',niveau:'Formation professionnelle',salaire:'À définir selon exp.',lieu:'Azovè, Bénin',profil:'5+ ans en maçonnerie, autonome, rigoureux.',contact:'Chef chantier',tel:'01 48 50 06 13',statut:'active',date:new Date().toISOString(),urgent:true},
+  {id:'o6',entreprise:'Cabinet Divine Privilege',poste:'Secrétaire / Assistant(e)',secteur:'Administration & Gestion',contrat:'CDD',niveau:'BAC minimum',salaire:'70 000 F',lieu:'Aplahoué-Azovè, Bénin',profil:'Maîtrise bureautique, accueil, organisation. Formation assurée si besoin.',contact:'Jean Paul BOGNON',tel:'01 91 66 77 27',statut:'active',date:new Date().toISOString(),urgent:false},
+];
+
+// ── INIT
+window._onFbReady=function(){loadFromFirebase();};
+if(window._fbReady)loadFromFirebase();
+
+document.addEventListener('DOMContentLoaded',function(){
+  hideLoader();
+  buildParticles();
+  initNav();
+  animateStats();
+  renderOffres('all');
+  setDefaultDeadline();
+});
+
+// ── LOADER
+function hideLoader(){
+  setTimeout(function(){
+    var l=document.getElementById('loader');
+    if(l){l.style.transition='opacity .5s';l.style.opacity='0';setTimeout(function(){l.style.display='none';},500);}
+  },1600);
+}
+
+// ── PARTICLES
+function buildParticles(){
+  var c=document.getElementById('particles');if(!c)return;
+  for(var i=0;i<18;i++){
+    var p=document.createElement('div');p.className='particle';
+    p.style.cssText='left:'+Math.random()*100+'%;width:'+(Math.random()*2+1)+'px;height:'+(Math.random()*2+1)+'px;--drift:'+(Math.random()*2-1)+';animation-duration:'+(Math.random()*12+8)+'s;animation-delay:'+(Math.random()*10)+'s;opacity:0.4;';
+    c.appendChild(p);
+  }
+}
+
+// ── NAV
+function initNav(){
+  window.addEventListener('scroll',function(){
+    var nav=document.getElementById('nav');
+    if(nav)nav.classList.toggle('scrolled',window.scrollY>50);
+  });
+}
+function toggleMobileNav(){
+  var mn=document.getElementById('nav-mobile');
+  if(mn)mn.classList.toggle('open');
+}
+function scrollTo(sel){
+  var el=document.querySelector(sel);
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ── STATS ANIMÉES
+function animateStats(){
+  var cands=DB.candidats.length||0;
+  var offres=OFFRES_DEFAULT.length;
+  animNum('stat-cand',cands);
+  animNum('stat-offres',offres);
+}
+function animNum(id,target){
+  var el=document.getElementById(id);if(!el)return;
+  var start=0;var step=(target/30)||1;
+  var timer=setInterval(function(){
+    start=Math.min(start+step,target);
+    el.textContent=Math.floor(start);
+    if(start>=target)clearInterval(timer);
+  },40);
+}
+
+// ── SERVICES TABS
+function showServiceTab(name,btn){
+  document.querySelectorAll('.service-panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.service-tab').forEach(function(b){b.classList.remove('active');});
+  var panel=document.getElementById('tab-'+name);
+  if(panel)panel.classList.add('active');
+  if(btn)btn.classList.add('active');
+}
+
+// ── OFFRES
+var _offreFilter='all';
+function filterOffres(cat,btn){
+  _offreFilter=cat;
+  document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+  if(btn)btn.classList.add('active');
+  renderOffres(cat);
+}
+function renderOffres(cat){
+  var grid=document.getElementById('offres-grid');
+  var empty=document.getElementById('offres-empty');
+  if(!grid)return;
+  var all=OFFRES_DEFAULT.concat(DB.offres.filter(function(o){return o.statut==='active';}));
+  var filtered=cat==='all'?all:all.filter(function(o){
+    return (o.secteur||'').toLowerCase().includes(cat.toLowerCase());
+  });
+  grid.querySelectorAll('.offre-card').forEach(function(c){c.remove();});
+  if(!filtered.length){
+    if(empty)empty.style.display='block';return;
+  }
+  if(empty)empty.style.display='none';
+  filtered.forEach(function(o){
+    var card=document.createElement('div');
+    card.className='offre-card';
+    card.innerHTML='<div class="offre-badge '+(o.urgent?'badge-urgent':'badge-new')+'">'+(o.urgent?'⚡ URGENT':'✦ Ouvert')+'</div>'
+      +'<div class="offre-title">'+o.poste+'</div>'
+      +'<div class="offre-company">'+o.entreprise+'</div>'
+      +'<div class="offre-meta"><span>📍 '+o.lieu+'</span><span>📄 '+o.contrat+'</span><span>💰 '+(o.salaire||'N/A')+'</span></div>'
+      +'<p class="offre-desc">'+(o.profil||'').substring(0,100)+'...</p>'
+      +'<div class="offre-footer">'
+      +'<span class="offre-date">'+new Date(o.date).toLocaleDateString('fr-FR')+'</span>'
+      +'<button class="btn-postuler" onclick="ouvrirPostulationOffre(\''+o.id+'\')">Postuler →</button>'
+      +'</div>';
+    grid.insertBefore(card, empty);
+  });
+}
+
+// ── POSTULER SUR OFFRE
+function ouvrirPostulationOffre(id){
+  _currentOffreId=id;
+  var all=OFFRES_DEFAULT.concat(DB.offres);
+  var o=all.find(function(x){return x.id===id;});
+  if(!o)return;
+  var titleEl=document.getElementById('modal-postuler-title');
+  var detailEl=document.getElementById('modal-offre-detail');
+  if(titleEl)titleEl.textContent='Postuler : '+o.poste;
+  if(detailEl)detailEl.innerHTML='<strong style="color:var(--or)">'+o.entreprise+'</strong> &nbsp;|&nbsp; '+o.lieu+' &nbsp;|&nbsp; '+o.contrat+'<br><span style="font-size:12px">'+o.profil+'</span>';
+  ['mp-nom','mp-tel','mp-email','mp-msg'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});
+  openOverlay('modal-postuler');
+}
+function soumettrePostulationOffre(){
+  var nom=(document.getElementById('mp-nom').value||'').trim();
+  var tel=(document.getElementById('mp-tel').value||'').trim();
+  if(!nom||!tel){toast('Nom et téléphone obligatoires','err');return;}
+  var email=document.getElementById('mp-email').value||'';
+  var msg=document.getElementById('mp-msg').value||'';
+  var all=OFFRES_DEFAULT.concat(DB.offres);
+  var o=all.find(function(x){return x.id===_currentOffreId;})||{poste:'Offre',entreprise:'',id:''};
+  var data={nom:nom,tel:tel,email:email,poste:o.poste+' @ '+o.entreprise,secteur:'Via offre',niveau:'',experience:'',ville:'',profil:msg,code:'DP-'+Date.now().toString(36).toUpperCase(),date:new Date().toISOString(),statut:'en_attente',source:'offre_'+_currentOffreId};
+  saveToFirebase('dp_candidatures',data,function(){});
+  var waMsg='[Divine Privilege] CANDIDATURE OFFRE\nPoste: '+o.poste+'\nEntreprise: '+o.entreprise+'\nCandidat: '+nom+'\nTel: '+tel+(email?'\nEmail: '+email:'')+(msg?'\nMessage: '+msg.substring(0,100):'');
+  window.open('https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(waMsg),'_blank');
+  closeOverlay('modal-postuler');
+  toast('Candidature envoyée ! Nous vous contactons sous 48h','ok');
+}
+
+// ── FORMULAIRE CANDIDAT
+function soumettreCandidat(){
+  var nom=(document.getElementById('c-nom').value||'').trim();
+  var prenom=(document.getElementById('c-prenom').value||'').trim();
+  var tel=(document.getElementById('c-tel').value||'').trim();
+  var poste=(document.getElementById('c-poste').value||'').trim();
+  var ville=(document.getElementById('c-ville').value||'').trim();
+  var niveau=document.getElementById('c-niveau').value||'';
+  if(!nom||!prenom||!tel||!poste||!ville||!niveau){toast('Merci de remplir tous les champs obligatoires (*)','err');return;}
+  var btn=document.getElementById('btn-postuler');
+  if(btn)btn.disabled=true;
+  var code='DP-'+Date.now().toString(36).toUpperCase();
+  var data={
+    nom:nom+' '+prenom,tel:tel,
+    email:document.getElementById('c-email').value||'',
+    poste:poste,
+    secteur:document.getElementById('c-secteur').value||'',
+    niveau:niveau,
+    experience:document.getElementById('c-experience').value||'0',
+    ville:ville,
+    profil:document.getElementById('c-profil').value||'',
+    code:code,date:new Date().toISOString(),statut:'en_attente'
+  };
+  saveToFirebase('dp_candidatures',data,function(id){
+    var succ=document.getElementById('cand-success');
+    var codeEl=document.getElementById('cand-code');
+    if(codeEl)codeEl.textContent='Votre code de suivi : '+code+'\nGardez-le précieusement — il sera utile pour le suivi de votre dossier.';
+    if(succ)succ.style.display='block';
+    if(btn)btn.disabled=false;
+    toast('Dossier envoyé ! Code: '+code,'ok');
+    var waMsg='[Divine Privilege] NOUVELLE CANDIDATURE\nNom: '+data.nom+'\nPoste: '+poste+'\nNiveau: '+niveau+'\nTel: '+tel+'\nVille: '+ville+'\nCode: '+code;
+    window.open('https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(waMsg),'_blank');
+    ['c-nom','c-prenom','c-tel','c-email','c-poste','c-ville','c-profil'].forEach(function(fid){var e=document.getElementById(fid);if(e)e.value='';});
+  });
+}
+
+// ── FORMULAIRE EMPLOYEUR
+function soumettreEmployeur(){
+  var ent=(document.getElementById('e-entreprise').value||'').trim();
+  var poste=(document.getElementById('e-poste').value||'').trim();
+  var tel=(document.getElementById('e-tel').value||'').trim();
+  var profil=(document.getElementById('e-profil').value||'').trim();
+  if(!ent||!poste||!tel||!profil){toast('Merci de remplir tous les champs obligatoires (*)','err');return;}
+  var btn=document.getElementById('btn-employeur');
+  if(btn)btn.disabled=true;
+  var data={
+    entreprise:ent,contact:document.getElementById('e-contact').value||'',
+    tel:tel,email:document.getElementById('e-email').value||'',
+    poste:poste,secteur:document.getElementById('e-secteur').value||'',
+    nb:document.getElementById('e-nb').value||'1',
+    contrat:document.getElementById('e-contrat').value||'CDI',
+    niveau:document.getElementById('e-niveau').value||'',
+    salaire:document.getElementById('e-salaire').value||'',
+    lieu:document.getElementById('e-lieu').value||'',
+    profil:profil,deadline:document.getElementById('e-deadline').value||'',
+    date:new Date().toISOString(),statut:'active',id:'emp_'+Date.now()
+  };
+  saveToFirebase('dp_offres',data,function(id){
+    DB.offres.push(data);
+    renderOffres(_offreFilter);
+    var succ=document.getElementById('emp-success');
+    if(succ)succ.style.display='block';
+    if(btn)btn.disabled=false;
+    toast('Offre publiée ! Nous vous envoyons des profils sous 72h','ok');
+    var waMsg='[Divine Privilege] NOUVELLE OFFRE\nEntreprise: '+ent+'\nPoste: '+poste+'\nContrat: '+data.contrat+'\nLieu: '+data.lieu+'\nProfil: '+profil.substring(0,150)+'\nContact: '+tel;
+    window.open('https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(waMsg),'_blank');
+    ['e-entreprise','e-contact','e-tel','e-email','e-poste','e-lieu','e-salaire','e-profil'].forEach(function(fid){var e=document.getElementById(fid);if(e)e.value='';});
+  });
+}
+
+// ── CV FILE
+function handleCVFile(input){
+  var file=input.files[0];if(!file)return;
+  var lbl=document.getElementById('cv-name');
+  if(lbl)lbl.textContent=file.name+' ('+Math.round(file.size/1024)+' KB)';
+}
+
+// ── DATE DEADLINE PAR DÉFAUT
+function setDefaultDeadline(){
+  var dl=document.getElementById('e-deadline');
+  if(dl){var d=new Date();d.setDate(d.getDate()+30);dl.value=d.toISOString().substring(0,10);}
+}
+
+// ── FIREBASE
+function saveToFirebase(coll,data,cb){
+  if(window.FB&&window.FB.ready){
+    window.FB.addDoc(window.FB.collection(window.FB.db,coll),data)
+      .then(function(ref){
+        if(coll==='dp_candidatures')DB.candidats.push(Object.assign({_id:ref.id},data));
+        if(coll==='dp_offres'){}
+        if(cb)cb(ref.id);
+      })
+      .catch(function(e){
+        console.warn('Firebase err:',e);
+        fallbackSave(coll,data);if(cb)cb(null);
+      });
+  } else {
+    fallbackSave(coll,data);if(cb)cb(null);
+  }
+}
+function fallbackSave(coll,data){
+  try{
+    var key='dp_'+coll;
+    var arr=JSON.parse(localStorage.getItem(key)||'[]');
+    arr.push(data);localStorage.setItem(key,JSON.stringify(arr));
+  }catch(e){}
+}
+function loadFromFirebase(){
+  if(!window.FB||!window.FB.ready)return;
+  var FB=window.FB;
+  FB.onSnapshot(FB.query(FB.collection(FB.db,'dp_candidatures'),FB.orderBy('date','desc'),FB.limit(200)),function(snap){
+    DB.candidats=[];snap.forEach(function(d){var r=d.data();r._id=d.id;DB.candidats.push(r);});
+    updateAdminKPIs();animateStats();
+    if(_admin)renderCandidatures();
+  },function(e){console.warn('cand:',e.code);loadLocalFallback();});
+  FB.onSnapshot(FB.query(FB.collection(FB.db,'dp_offres'),FB.orderBy('date','desc'),FB.limit(100)),function(snap){
+    DB.offres=[];snap.forEach(function(d){var r=d.data();r._id=d.id;DB.offres.push(r);});
+    renderOffres(_offreFilter||'all');
+    updateAdminKPIs();
+    if(_admin)renderAdmOffres();
+  },function(e){console.warn('offres:',e.code);});
+}
+function loadLocalFallback(){
+  try{
+    var c=JSON.parse(localStorage.getItem('dp_dp_candidatures')||'[]');
+    var o=JSON.parse(localStorage.getItem('dp_dp_offres')||'[]');
+    DB.candidats=c;DB.offres=o;
+    updateAdminKPIs();animateStats();
+  }catch(e){}
+}
+
+// ── ADMIN LOGIN
+function showAdminLogin(){
+  var el=document.getElementById('admin');
+  if(el)el.scrollIntoView({behavior:'smooth'});
+}
+function loginAdmin(){
+  var u=(document.getElementById('adm-user').value||'').trim();
+  var p=(document.getElementById('adm-pw').value||'');
+  var err=document.getElementById('login-err');
+  if(ADMIN_CREDS[u]&&ADMIN_CREDS[u]===p){
+    _admin=u;
+    document.getElementById('admin-login-zone').style.display='none';
+    document.getElementById('admin-dashboard').style.display='block';
+    updateAdminKPIs();renderCandidatures();renderAdmOffres();renderStats();
+    toast('Bienvenue '+u+' !','ok');
+  } else {
+    if(err){err.style.display='block';setTimeout(function(){err.style.display='none';},3000);}
+    toast('Identifiants incorrects','err');
+  }
+}
+function logoutAdmin(){
+  _admin=null;
+  document.getElementById('admin-login-zone').style.display='block';
+  document.getElementById('admin-dashboard').style.display='none';
+  ['adm-user','adm-pw'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});
+}
+
+// ── ADMIN TABS
+function admTab(name,btn){
+  document.querySelectorAll('.adm-panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.adm-tab').forEach(function(b){b.classList.remove('active');});
+  var panel=document.getElementById('adm-'+name);
+  if(panel)panel.classList.add('active');
+  if(btn)btn.classList.add('active');
+  if(name==='candidatures')renderCandidatures();
+  if(name==='offres')renderAdmOffres();
+  if(name==='stats')renderStats();
+}
+
+// ── ADMIN KPIs
+function updateAdminKPIs(){
+  var s=function(id,v){var e=document.getElementById(id);if(e)e.textContent=v;};
+  s('adm-nb-cand',DB.candidats.length);
+  s('adm-nb-offres',DB.offres.length);
+  s('adm-nb-acc',DB.candidats.filter(function(c){return c.statut==='accepte';}).length);
+  s('adm-nb-pending',DB.candidats.filter(function(c){return c.statut==='en_attente';}).length);
+  animateStats();
+  var el=document.getElementById('stat-cand');if(el)el.textContent=DB.candidats.length;
+}
+
+// ── RENDER CANDIDATURES
+function renderCandidatures(){
+  var tbody=document.getElementById('cand-tbody');if(!tbody)return;
+  var search=(document.getElementById('search-cand').value||'').toLowerCase();
+  var statut=document.getElementById('filter-statut').value||'';
+  var data=DB.candidats.filter(function(c){
+    var match=!search||(c.nom||'').toLowerCase().includes(search)||(c.poste||'').toLowerCase().includes(search)||(c.tel||'').includes(search);
+    var sMatch=!statut||c.statut===statut;
+    return match&&sMatch;
+  });
+  var tagCls={en_attente:'tag-pending',accepte:'tag-ok',refuse:'tag-ko'};
+  tbody.innerHTML=data.length?data.map(function(c){
+    var id=c._id||c.code||'x';
+    return '<tr>'
+      +'<td><strong>'+( c.nom||'-')+'</strong></td>'
+      +'<td>'+(c.poste||'-')+'</td>'
+      +'<td><a href="https://wa.me/'+( c.tel||'').replace(/[^0-9]/g,'')+'" target="_blank" style="color:var(--or)">'+( c.tel||'-')+'</a></td>'
+      +'<td style="font-size:11px">'+(c.niveau||'-')+'</td>'
+      +'<td>'+(c.ville||'-')+'</td>'
+      +'<td style="font-size:11px">'+new Date(c.date||Date.now()).toLocaleDateString('fr-FR')+'</td>'
+      +'<td><span class="tag '+(tagCls[c.statut]||'tag-pending')+'">'+(c.statut||'en attente').replace('_',' ')+'</span></td>'
+      +'<td style="white-space:nowrap">'
+      +'<button class="act-btn act-eye" onclick="voirCandidat(\''+id+'\')">👁</button> '
+      +'<button class="act-btn act-ok" onclick="majStatut(\''+id+'\',\'accepte\')">✅</button> '
+      +'<button class="act-btn act-ko" onclick="majStatut(\''+id+'\',\'refuse\')">❌</button>'
+      +'</td>'
+      +'</tr>';
+  }).join(''):'<tr><td colspan="8" style="text-align:center;padding:40px;color:var(--gris)">Aucune candidature</td></tr>';
+}
+
+// ── RENDER OFFRES ADMIN
+function renderAdmOffres(){
+  var tbody=document.getElementById('offres-adm-tbody');if(!tbody)return;
+  var search=(document.getElementById('search-offres').value||'').toLowerCase();
+  var all=DB.offres.concat(OFFRES_DEFAULT);
+  var data=!search?all:all.filter(function(o){
+    return (o.entreprise||'').toLowerCase().includes(search)||(o.poste||'').toLowerCase().includes(search);
+  });
+  tbody.innerHTML=data.length?data.map(function(o){
+    var id=o._id||o.id||'x';
+    return '<tr>'
+      +'<td><strong>'+(o.entreprise||'-')+'</strong></td>'
+      +'<td>'+(o.poste||'-')+'</td>'
+      +'<td>'+(o.contrat||'-')+'</td>'
+      +'<td>'+(o.contact||'-')+'</td>'
+      +'<td><a href="https://wa.me/'+(o.tel||'').replace(/[^0-9]/g,'')+'" target="_blank" style="color:var(--or)">'+(o.tel||'-')+'</a></td>'
+      +'<td style="font-size:11px">'+new Date(o.date||Date.now()).toLocaleDateString('fr-FR')+'</td>'
+      +'<td><span class="tag tag-ok">'+( o.statut||'active')+'</span></td>'
+      +'<td style="white-space:nowrap">'
+      +'<button class="act-btn act-ko" onclick="supprimerOffre(\''+id+'\')">🗑</button>'
+      +'</td>'
+      +'</tr>';
+  }).join(''):'<tr><td colspan="8" style="text-align:center;padding:40px;color:var(--gris)">Aucune offre</td></tr>';
+}
+
+// ── VOIR CANDIDAT
+function voirCandidat(id){
+  var c=DB.candidats.find(function(x){return x._id===id||x.code===id;});
+  if(!c){toast('Candidat non trouvé','err');return;}
+  var body=document.getElementById('modal-cand-body');
+  if(!body)return;
+  body.innerHTML='<div style="display:flex;flex-direction:column;gap:14px">'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'
+    +field('Nom complet',c.nom)
+    +field('Code',c.code,'color:var(--or);font-weight:700')
+    +field('Téléphone','<a href="https://wa.me/'+(c.tel||'').replace(/[^0-9]/g,'')+'" target="_blank" style="color:var(--or)">'+c.tel+'</a>')
+    +field('Email',c.email||'—')
+    +field('Poste recherché',c.poste)
+    +field('Secteur',c.secteur||'—')
+    +field('Niveau d\'études',c.niveau||'—')
+    +field('Expérience',c.experience+' ans')
+    +field('Ville',c.ville||'—')
+    +field('Date dépôt',new Date(c.date).toLocaleDateString('fr-FR'))
+    +'</div>'
+    +'<div style="background:rgba(201,168,76,.06);border:1px solid var(--border-or);border-radius:8px;padding:14px">'
+    +'<div style="font-size:11px;font-weight:700;color:var(--or);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">Profil / Compétences</div>'
+    +'<div style="font-size:13px;color:rgba(248,245,238,.8);line-height:1.7">'+(c.profil||'Non renseigné')+'</div>'
+    +'</div>'
+    +'<div style="display:flex;gap:10px">'
+    +'<a href="https://wa.me/'+(c.tel||'').replace(/[^0-9]/g,'')+'?text=Bonjour%20'+(c.nom||'').split(' ')[0]+'%2C%20cabinet%20Divine%20Privilege%20vous%20contacte%20pour%20votre%20dossier%20n%C2%B0'+(c.code||'')+'." target="_blank" style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:#25D366;color:#000;border-radius:7px;font-size:13px;font-weight:700">💬 Contacter via WhatsApp</a>'
+    +'<button onclick="majStatut(\''+(c._id||c.code)+'\',\'accepte\')" style="padding:10px 20px;background:rgba(46,125,82,.15);color:#4caf82;border:1px solid rgba(46,125,82,.3);border-radius:7px;font-size:13px;font-weight:700;cursor:pointer">✅ Accepter</button>'
+    +'<button onclick="majStatut(\''+(c._id||c.code)+'\',\'refuse\')" style="padding:10px 20px;background:rgba(192,57,43,.1);color:#e74c3c;border:1px solid rgba(192,57,43,.2);border-radius:7px;font-size:13px;font-weight:700;cursor:pointer">❌ Refuser</button>'
+    +'</div>'
+    +'</div>';
+  openOverlay('modal-cand');
+}
+function field(label,val,style){
+  return '<div style="background:rgba(201,168,76,.04);border:1px solid rgba(201,168,76,.08);border-radius:7px;padding:10px">'
+    +'<div style="font-size:10px;color:var(--or);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">'+label+'</div>'
+    +'<div style="font-size:13px;color:rgba(248,245,238,.9)'+(style?';'+style:'')+'">'+( val||'—')+'</div>'
+    +'</div>';
+}
+
+// ── MAJ STATUT
+function majStatut(id,statut){
+  var c=DB.candidats.find(function(x){return x._id===id||x.code===id;});
+  if(!c)return;
+  c.statut=statut;
+  if(window.FB&&window.FB.ready&&c._id){
+    window.FB.updateDoc(window.FB.doc(window.FB.db,'dp_candidatures',c._id),{statut:statut}).catch(function(){});
+  }
+  renderCandidatures();updateAdminKPIs();
+  toast(statut==='accepte'?'Candidat accepté ✅':'Candidat refusé',statut==='accepte'?'ok':'err');
+}
+function supprimerOffre(id){
+  if(!confirm('Supprimer cette offre ?'))return;
+  DB.offres=DB.offres.filter(function(o){return o._id!==id&&o.id!==id;});
+  if(window.FB&&window.FB.ready&&id&&id!=='x'){
+    window.FB.deleteDoc(window.FB.doc(window.FB.db,'dp_offres',id)).catch(function(){});
+  }
+  renderAdmOffres();renderOffres(_offreFilter||'all');
+  toast('Offre supprimée','ok');
+}
+
+// ── STATS
+function renderStats(){
+  var el=document.getElementById('stats-grid');if(!el)return;
+  var secteurs={};
+  DB.candidats.forEach(function(c){secteurs[c.secteur||'Autre']=(secteurs[c.secteur||'Autre']||0)+1;});
+  var top=Object.entries(secteurs).sort(function(a,b){return b[1]-a[1];}).slice(0,6);
+  var total=DB.candidats.length||1;
+  el.innerHTML='<div style="background:var(--noir2);border:1px solid var(--border-or);border-radius:var(--r);padding:24px">'
+    +'<div style="font-family:var(--font-titre);font-size:16px;color:var(--or);margin-bottom:18px">Candidatures par secteur</div>'
+    +top.map(function(e){
+      var pct=Math.round(e[1]/total*100);
+      return '<div style="margin-bottom:14px">'
+        +'<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>'+e[0]+'</span><span style="color:var(--or)">'+e[1]+' ('+pct+'%)</span></div>'
+        +'<div style="height:6px;background:rgba(201,168,76,.1);border-radius:3px"><div style="height:100%;background:var(--or);border-radius:3px;width:'+pct+'%"></div></div>'
+        +'</div>';
+    }).join('')+(top.length===0?'<p style="color:var(--gris);font-size:13px">Aucune donnée disponible</p>':'')
+    +'</div>'
+    +'<div style="background:var(--noir2);border:1px solid var(--border-or);border-radius:var(--r);padding:24px">'
+    +'<div style="font-family:var(--font-titre);font-size:16px;color:var(--or);margin-bottom:18px">Statuts des candidatures</div>'
+    +['en_attente','accepte','refuse'].map(function(s){
+      var n=DB.candidats.filter(function(c){return c.statut===s;}).length;
+      var pct=Math.round(n/total*100);
+      var labels={en_attente:'En attente',accepte:'Accepté',refuse:'Refusé'};
+      var colors={en_attente:'var(--or)',accepte:'#4caf82',refuse:'#e74c3c'};
+      return '<div style="margin-bottom:14px">'
+        +'<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>'+labels[s]+'</span><span style="color:'+colors[s]+'">'+n+'</span></div>'
+        +'<div style="height:6px;background:rgba(255,255,255,.05);border-radius:3px"><div style="height:100%;background:'+colors[s]+';border-radius:3px;width:'+pct+'%"></div></div>'
+        +'</div>';
+    }).join('')
+    +'</div>';
+}
+
+// ── EXPORT CSV
+function exportCSV(){
+  var csv='Nom,Poste,Telephone,Email,Niveau,Experience,Ville,Secteur,Statut,Date,Code\n';
+  DB.candidats.forEach(function(c){
+    csv+=[c.nom,c.poste,c.tel,c.email,c.niveau,(c.experience||0)+' ans',c.ville,c.secteur,c.statut,new Date(c.date).toLocaleDateString('fr-FR'),c.code]
+      .map(function(v){return '"'+(v||'').toString().replace(/"/g,'""')+'"';}).join(',')+'\n';
+  });
+  var a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);
+  a.download='divine_privilege_candidatures_'+new Date().toISOString().substring(0,10)+'.csv';
+  a.click();toast('Export CSV téléchargé','ok');
+}
+
+// ── CLEAR DATA
+function clearAllData(type){
+  if(!confirm('Effacer toutes les données "'+type+'" ? (irréversible)'))return;
+  if(type==='candidatures'){DB.candidats=[];}
+  else{DB.offres=[];}
+  renderCandidatures();renderAdmOffres();updateAdminKPIs();
+  toast('Données effacées','ok');
+}
+
+// ── OVERLAY
+function openOverlay(id){var el=document.getElementById(id);if(el)el.classList.add('open');}
+function closeOverlay(id){var el=document.getElementById(id);if(el)el.classList.remove('open');}
+document.addEventListener('click',function(e){
+  if(e.target&&e.target.classList&&e.target.classList.contains('overlay'))e.target.classList.remove('open');
+});
+
+// ── TOAST
+function toast(msg,type){
+  var c=document.getElementById('toast-zone');if(!c)return;
+  var t=document.createElement('div');
+  t.className='toast toast-'+(type==='ok'?'ok':type==='err'?'err':'info');
+  var icon=type==='ok'?'✅':type==='err'?'❌':'ℹ️';
+  t.innerHTML='<span>'+icon+'</span><span>'+msg+'</span>';
+  c.appendChild(t);
+  setTimeout(function(){t.style.opacity='0';t.style.transform='translateX(20px)';t.style.transition='all .3s';setTimeout(function(){try{c.removeChild(t);}catch(e){}},320);},4000);
+}
+
+// ── EXPOSER SUR WINDOW
+(function expose(){
+  var fns=['soumettreCandidat','soumettreEmployeur','soumettrePostulationOffre',
+    'filterOffres','showServiceTab','loginAdmin','logoutAdmin','admTab',
+    'voirCandidat','majStatut','supprimerOffre','renderCandidatures','renderAdmOffres',
+    'exportCSV','clearAllData','handleCVFile','toast','openOverlay','closeOverlay',
+    'ouvrirPostulationOffre','scrollTo','toggleMobileNav','showAdminLogin'];
+  fns.forEach(function(f){try{if(typeof eval(f)==='function')window[f]=eval(f);}catch(e){}});
+})();
+</script>
+</body>
+</html>
